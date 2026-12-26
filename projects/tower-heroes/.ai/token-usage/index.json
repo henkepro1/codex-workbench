@@ -3,7 +3,7 @@
     "enabled":  true,
     "scope":  "project",
     "slug":  "tower-heroes",
-    "last_updated":  "2026-05-25T20:48:08+02:00",
+    "last_updated":  "2026-06-01T00:54:07+02:00",
     "ledger":  "projects/tower-heroes/.ai/token-usage/ledger.jsonl",
     "summary":  "projects/tower-heroes/.ai/token-usage/summary.json",
     "tracking_policy":  {
@@ -19,9 +19,9 @@
                                       ]
                         },
     "totals":  {
-                   "records":  2,
+                   "records":  5,
                    "exact_records":  0,
-                   "estimated_records":  2,
+                   "estimated_records":  5,
                    "input_tokens":  0,
                    "output_tokens":  0,
                    "tool_output_tokens":  0,
@@ -33,15 +33,35 @@
                              "attributed_tokens":  0
                          },
                          {
-                             "culprit":  "live_debugging_loop",
-                             "attributed_tokens":  0
-                         },
-                         {
                              "culprit":  "background_agents",
                              "attributed_tokens":  0
                          },
                          {
+                             "culprit":  "Long-running ramp and static-obstacle movement investigation",
+                             "attributed_tokens":  0
+                         },
+                         {
+                             "culprit":  "live_debugging_loop",
+                             "attributed_tokens":  0
+                         },
+                         {
+                             "culprit":  "External Unity gameplay bugfix required source/context/rule reads and compile validation",
+                             "attributed_tokens":  0
+                         },
+                         {
+                             "culprit":  "C# build and workbench system-doc correction",
+                             "attributed_tokens":  0
+                         },
+                         {
+                             "culprit":  "Static-obstacle collider footprint audit",
+                             "attributed_tokens":  0
+                         },
+                         {
                              "culprit":  "unity_mcp_validation",
+                             "attributed_tokens":  0
+                         },
+                         {
+                             "culprit":  "Enemy movement fallback audit",
                              "attributed_tokens":  0
                          },
                          {

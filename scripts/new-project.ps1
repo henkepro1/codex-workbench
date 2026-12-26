@@ -407,7 +407,7 @@ Use this file for project-specific performance targets and profiling notes.
     handoffs = @()
 } | ConvertTo-Json -Depth 10 | ForEach-Object { Write-Utf8Lf -Path (Join-Path $projectAi "handoffs\index.json") -Content $_ }
 
-# Empty systems index — populate as systems with their own service/manager classes emerge.
+# Empty systems index - populate as systems with their own service/manager classes emerge.
 [pscustomobject]@{
     schema_version = 1
     last_updated = $now
@@ -419,11 +419,11 @@ Use this file for project-specific performance targets and profiling notes.
     tag_index = [pscustomobject]@{}
 } | ConvertTo-Json -Depth 10 | ForEach-Object { Write-Utf8Lf -Path (Join-Path $projectAi "systems\index.json") -Content $_ }
 
-# Empty sessions index — populated as documented sessions are recorded.
+# Empty sessions index - populated as documented sessions are recorded.
 [pscustomobject]@{
     schema_version = 1
     last_updated = $now
-    purpose = "Cross-session topic index. Use tag_index to find past sessions relevant to a symptom or system before starting new work. Cheap lookup — no folder scanning needed."
+    purpose = "Cross-session topic index. Use tag_index to find past sessions relevant to a symptom or system before starting new work. Cheap lookup - no folder scanning needed."
     tag_index = [pscustomobject]@{}
     sessions = @()
 } | ConvertTo-Json -Depth 10 | ForEach-Object { Write-Utf8Lf -Path (Join-Path $projectAi "sessions\index.json") -Content $_ }
@@ -439,7 +439,7 @@ if (-not (Test-Path -LiteralPath $registryPath)) {
     } | ConvertTo-Json -Depth 10 | ForEach-Object { Write-Utf8Lf -Path $registryPath -Content $_ }
 }
 
-$registry = Get-Content -Raw -LiteralPath $registryPath | ConvertFrom-Json
+$registry = Read-Utf8Text -Path $registryPath | ConvertFrom-Json
 $projects = @($registry.projects)
 $found = $false
 $updatedProjects = @()

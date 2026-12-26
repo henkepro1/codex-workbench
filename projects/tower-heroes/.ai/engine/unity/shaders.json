@@ -1,112 +1,112 @@
 {
     "schema_version":  1,
-    "generated_at":  "2026-05-25T20:36:08+02:00",
+    "generated_at":  "2026-05-31T00:54:01+02:00",
     "count":  21,
     "shaders":  [
                     {
                         "path":  "Assets/_Project/Shaders/BreezeCloudEffect_URP.shader",
                         "bytes":  7362,
-                        "modified":  "2026-05-25T19:45:46+02:00"
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/_Project/Shaders/SnowfallEffect_URP.shader",
                         "bytes":  7612,
-                        "modified":  "2026-05-25T19:45:49+02:00"
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/_Project/Shaders/SpriteHitGlow.shader",
-                        "bytes":  3550,
-                        "modified":  "2026-05-25T16:56:40+02:00"
+                        "bytes":  3650,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader",
-                        "bytes":  3839,
-                        "modified":  "2023-08-04T14:02:31+02:00"
+                        "bytes":  3984,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader",
-                        "bytes":  3836,
-                        "modified":  "2023-08-04T14:02:31+02:00"
+                        "bytes":  3981,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader",
-                        "bytes":  4071,
-                        "modified":  "2023-08-04T14:02:31+02:00"
+                        "bytes":  4226,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader",
-                        "bytes":  11054,
-                        "modified":  "2023-08-04T14:02:31+02:00"
+                        "bytes":  11380,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader",
-                        "bytes":  12438,
-                        "modified":  "2023-08-04T14:02:31+02:00"
+                        "bytes":  12759,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
-                        "bytes":  11027,
-                        "modified":  "2023-08-04T14:02:31+02:00"
+                        "bytes":  11353,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph",
-                        "bytes":  287427,
-                        "modified":  "2023-08-04T14:08:03+02:00"
+                        "bytes":  299501,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph",
-                        "bytes":  279909,
-                        "modified":  "2023-08-04T14:08:03+02:00"
+                        "bytes":  291668,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader",
-                        "bytes":  8273,
-                        "modified":  "2023-08-04T14:02:31+02:00"
+                        "bytes":  8531,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader",
-                        "bytes":  8081,
-                        "modified":  "2023-08-04T14:02:31+02:00"
+                        "bytes":  8333,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader",
-                        "bytes":  3064,
-                        "modified":  "2023-07-22T17:38:10+02:00"
+                        "bytes":  3170,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
-                        "bytes":  8074,
-                        "modified":  "2023-08-04T14:02:31+02:00"
+                        "bytes":  8324,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader",
-                        "bytes":  11795,
-                        "modified":  "2023-08-04T14:02:31+02:00"
+                        "bytes":  12184,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader",
-                        "bytes":  4353,
-                        "modified":  "2023-07-22T17:38:10+02:00"
+                        "bytes":  4512,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader",
-                        "bytes":  3523,
-                        "modified":  "2023-07-22T17:38:10+02:00"
+                        "bytes":  3662,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph",
-                        "bytes":  283866,
-                        "modified":  "2023-08-04T14:08:19+02:00"
+                        "bytes":  295798,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph",
-                        "bytes":  277012,
-                        "modified":  "2023-08-04T14:08:19+02:00"
+                        "bytes":  288641,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     },
                     {
                         "path":  "Assets/TextMesh Pro/Shaders/TMP_Sprite.shader",
-                        "bytes":  3446,
-                        "modified":  "2023-08-04T14:02:31+02:00"
+                        "bytes":  3577,
+                        "modified":  "2026-05-30T11:00:59+02:00"
                     }
                 ]
 }

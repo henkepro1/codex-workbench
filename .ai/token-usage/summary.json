@@ -2,11 +2,11 @@
     "schema_version":  1,
     "scope":  "workspace",
     "slug":  null,
-    "generated_at":  "2026-05-25T20:49:35+02:00",
-    "records":  1,
+    "generated_at":  "2026-06-01T01:03:44+02:00",
+    "records":  5,
     "totals":  {
                    "exact_records":  0,
-                   "estimated_records":  1,
+                   "estimated_records":  5,
                    "input_tokens":  0,
                    "output_tokens":  0,
                    "tool_output_tokens":  0,
@@ -14,7 +14,11 @@
                },
     "top_culprits":  [
                          {
-                             "culprit":  "background_agents",
+                             "culprit":  "Multi-system movement audit after reverted experiments",
+                             "attributed_tokens":  0
+                         },
+                         {
+                             "culprit":  "plan_rewrites",
                              "attributed_tokens":  0
                          },
                          {
@@ -22,7 +26,27 @@
                              "attributed_tokens":  0
                          },
                          {
-                             "culprit":  "plan_rewrites",
+                             "culprit":  "External Unity gameplay bugfix required source/context/rule reads and compile validation",
+                             "attributed_tokens":  0
+                         },
+                         {
+                             "culprit":  "background_agents",
+                             "attributed_tokens":  0
+                         },
+                         {
+                             "culprit":  "Windows PowerShell 5 default decoding for BOM-free UTF-8 JSON",
+                             "attributed_tokens":  0
+                         },
+                         {
+                             "culprit":  "External Unity source inspection and compile verification",
+                             "attributed_tokens":  0
+                         },
+                         {
+                             "culprit":  "Workbench rules and system documentation refresh",
+                             "attributed_tokens":  0
+                         },
+                         {
+                             "culprit":  "Long-running ramp and static-obstacle movement investigation",
                              "attributed_tokens":  0
                          }
                      ]

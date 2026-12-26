@@ -7,6 +7,16 @@
 
 $Script:Utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 
+# PowerShell 5.1 otherwise decodes BOM-free UTF-8 as the active ANSI code page.
+# Keep reads aligned with the UTF-8 writer used by the workbench scripts.
+$PSDefaultParameterValues['Get-Content:Encoding'] = 'UTF8'
+
+function Read-Utf8Text {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][string]$Path)
+    return [System.IO.File]::ReadAllText($Path, $Script:Utf8NoBom)
+}
+
 function ConvertTo-LfText {
     param([Parameter(Mandatory)][AllowEmptyString()][string]$Content)
     $normalized = $Content -replace "`r`n", "`n"

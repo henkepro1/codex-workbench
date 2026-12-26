@@ -11,7 +11,7 @@ The grid system is the spatial foundation for all gameplay. It partitions the ma
 1. It reads the layout `Tilemap` to derive `runtimeOrigin` and `runtimeGridSize`, then calls `GridManager.ConfigureRuntimeLayout(origin, size)`. This allocates the four internal 2D arrays: `terrainBlockedCells`, `buildBlockedSubcells`, `buildOccupantKeysBySubcell`, and `navigationOccupantKeysBySubcell`.
 2. It computes hidden boundary cells (one cell ring plus any `VisualEdgePaddingCells` from `GridSettings`) and passes them to `GridManager.ConfigureStaticTerrainBlockedCells` (navigation-blocked) and `ConfigureStaticBuildBlockedSubcells` (build-blocked).
 3. It builds the `ElevationRuntimeMapDefinition` from `ElevationSurfaceAuthoring` and `ElevationConnectorAuthoring` objects and configures `ElevationMapService`.
-4. `GameplayStaticObstacleBlockSource` is then asked to `CollectBuildBlockedSubcells` and `CollectNavigationBlockedSubcells`. For each `StaticObstacleAuthoring` under its root it samples the collider area against the subcell grid using a configurable coverage ratio (`buildSubcellCoverageThreshold`, default 20%), falling back to the collider centre subcell if no samples hit.
+4. `GameplayStaticObstacleBlockSource` is then asked to `CollectBuildBlockedSubcells` and `CollectNavigationBlockedSubcells`. For each `StaticObstacleAuthoring` under its root it reads only the authored blocking colliders. Build blocking samples collider coverage against the subcell grid using `buildSubcellCoverageThreshold` (default 20%). Navigation blocking tests whether an enemy-radius circle centered on each candidate subcell overlaps the collider, so the route leaves physical room for the enemy body without using sprite bounds or visible pixels. Both paths fall back to the collider center subcell if no candidate sample hits.
 5. Route and spawn cells are also expanded into build-blocked subcells so enemies cannot be built over.
 
 ### Runtime occupancy
@@ -47,6 +47,8 @@ Placed towers write occupancy via `GridOccupant.Place(originSubcell, definition,
 **Tower placed but occupancy not updated:** Verify `GridOccupant.Place` was called and `ElevationMapService.Instance` is not null. If the tower's navigation flag is deferred, the navigation layer stays clear until `ActivateNavigationOccupation()` is called by `TowerPlacementActivationController`.
 
 **Obstacle not blocking build:** The collider must be active and enabled. `GameplayStaticObstacleBlockSource` throws on disabled colliders. Check `buildSubcellCoverageThreshold` — if the obstacle is thin relative to the subcell size, coverage may fall below 20%.
+
+**Enemy route avoids too much of a static obstacle:** Inspect the `StaticObstacleAuthoring.BlockingColliders` references and collider dimensions first. Navigation blocking uses collider overlap expanded by the minimum enemy body radius; it does not inspect sprite bounds, animation frames, or visible pixels.
 
 **WalkTopologyChanged fires every frame:** A batch is not closed. Search for `BeginWalkTopologyBatch` calls missing their matching `EndWalkTopologyBatch`.
 

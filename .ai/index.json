@@ -1,6 +1,6 @@
 {
     "schema_version":  1,
-    "last_updated":  "2026-05-26T11:51:09+02:00",
+    "last_updated":  "2026-06-01T01:03:52+02:00",
     "workspace":  {
                       "name":  "codex-workbench",
                       "purpose":  "Lean solo developer workbench for Codex-assisted projects, assets, prompts, and workflow experiments.",
@@ -96,7 +96,7 @@
                         "handoffs":  0,
                         "recommendations":  18,
                         "retrieval_strategies":  3,
-                        "token_usage_records":  1
+                        "token_usage_records":  5
                     },
     "notes":  [
                   "Use this file as the first compact map before scanning the workspace.",

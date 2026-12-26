@@ -1,13 +1,13 @@
 {
     "schema_version":  1,
-    "last_updated":  "2026-05-25T20:36:16+02:00",
+    "last_updated":  "2026-06-01T01:02:21+02:00",
     "project":  "tower-heroes",
     "source_path":  "D:\\GameProjects\\TowerHeroes(x)\\TowerHeroes",
     "source_exists":  true,
     "authored_source":  {
                             "file_count":  2993,
                             "csharp_files":  319,
-                            "csharp_loc":  65456,
+                            "csharp_loc":  65141,
                             "size_class":  "medium",
                             "extension_counts":  [
                                                      {
@@ -89,14 +89,14 @@
                           "packages":  43
                       },
     "notes_corpus":  {
-                         "total_records":  63,
+                         "total_records":  70,
                          "counts":  {
-                                        "attempts":  0,
+                                        "attempts":  1,
                                         "decisions":  3,
-                                        "feedback":  1,
-                                        "sessions":  33,
+                                        "feedback":  3,
+                                        "sessions":  35,
                                         "handoffs":  0,
-                                        "changes":  22,
+                                        "changes":  24,
                                         "summaries":  0,
                                         "maps":  4
                                     },

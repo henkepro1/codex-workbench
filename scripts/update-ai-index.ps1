@@ -20,7 +20,7 @@ function Read-JsonFile {
     }
 
     try {
-        return Get-Content -Raw -LiteralPath $Path | ConvertFrom-Json
+        return Read-Utf8Text -Path $Path | ConvertFrom-Json
     }
     catch {
         throw "Invalid JSON in $Path`: $($_.Exception.Message)"

@@ -5,7 +5,7 @@
     "status":  "active",
     "source_path":  "D:\\GameProjects\\TowerHeroes(x)\\TowerHeroes",
     "created_at":  "2026-05-23T11:01:02+02:00",
-    "last_updated":  "2026-05-25T20:36:10+02:00",
+    "last_updated":  "2026-06-01T01:02:14+02:00",
     "human_map":  {
                       "readme":  "projects/tower-heroes/README.md",
                       "overview":  "projects/tower-heroes/map/overview.md",
@@ -33,7 +33,7 @@
                      "systems":  "projects/tower-heroes/.ai/systems/index.json",
                      "sessions_index":  "projects/tower-heroes/.ai/sessions/index.json"
                  },
-    "active_session":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/session.json",
+    "active_session":  null,
     "kind":  "unity",
     "default_source_root":  "D:\\GameProjects",
     "rules":  {
@@ -48,16 +48,16 @@
     "counts":  {
                    "assets":  0,
                    "sessions":  1,
-                   "attempts":  0,
+                   "attempts":  1,
                    "generations":  0,
                    "prompts":  0,
                    "summaries":  0,
-                   "changes":  22,
+                   "changes":  24,
                    "engine_context_files":  7,
-                   "feedback":  1,
+                   "feedback":  3,
                    "handoffs":  0,
                    "reviews":  0,
-                   "token_usage_records":  1,
+                   "token_usage_records":  5,
                    "systems":  10
                },
     "notes":  [

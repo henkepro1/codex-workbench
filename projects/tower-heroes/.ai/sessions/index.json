@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-05-25T10:00:00+02:00",
+  "last_updated": "2026-06-01T00:52:32+02:00",
   "purpose": "Cross-session topic index. Use tag_index to find past sessions relevant to a symptom or system before starting new work. Cheap lookup — no folder scanning needed.",
   "tag_index": {
     "ramp":          ["2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data"],
@@ -11,16 +11,20 @@
     "stuck":         ["2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data"],
     "body-clearance":["2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data"],
     "cross-level":   ["2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data"],
-    "spawn":         ["2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data"]
+    "spawn":         ["2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data"],
+    "zigzag":        ["2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data"],
+    "static-obstacle":["2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data"],
+    "fallback-steering":["2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data"]
   },
   "sessions": [
     {
       "id": "2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data",
       "title": "No-tower enemy ramp stuck runtime data",
-      "tags": ["ramp", "connector", "elevation", "movement", "pathfinding", "stuck", "body-clearance", "cross-level", "spawn"],
-      "status": "active",
+      "tags": ["ramp", "connector", "elevation", "movement", "pathfinding", "stuck", "body-clearance", "cross-level", "spawn", "zigzag", "static-obstacle", "fallback-steering"],
+      "status": "done",
       "started_at": "2026-05-24T15:00:33+02:00",
-      "last_updated": "2026-05-25T09:00:31+02:00",
+      "last_updated": "2026-06-01T00:52:32+02:00",
+      "ended_at": "2026-06-01T00:52:32+02:00",
       "doc": "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/session.json"
     }
   ]

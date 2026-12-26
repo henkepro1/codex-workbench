@@ -17,7 +17,7 @@ The solver is stateless between calls (all internal collections are cleared on e
 ### Route Plan Structure: EnemyRoutePlan
 A solved route is represented as `EnemyRoutePlan`, an immutable data object with parallel arrays:
 - `SubcellPath` (`Vector2Int[]`) — ordered subcell XY coordinates (level is stored separately).
-- `WorldPoints` (`Vector3[]`) — one entry per subcell plus a leading start point. `worldPoints[0]` is the enemy's actual world position; `worldPoints[i+1]` is the canonical navigation point for `subcellPath[i]`. For connector-routeable subcells the guide world point from `connectorTraversalGuideWorldPointBySubcell` is used; for portal subcells the endpoint world point is used; for regular subcells it is the subcell center.
+- `WorldPoints` (`Vector3[]`) — one entry per solver subcell plus a leading start point. `worldPoints[0]` is the enemy's actual world position; `worldPoints[i+1]` is the canonical navigation point for `subcellPath[i]`. Connector-routeable subcells use connector-owned guide points where configured. Regular terrain points remain aligned with the solver subcells.
 - `WorldPointLevels` (`int[]`) — the elevation level for each world point; level changes identify cross-level (ramp) segments.
 - `WorldPointStartSubcellIndices` (`int[]`) — maps each world point back to its subcell in `SubcellPath`.
 - `NextCheckpointIndexBySubcell` (`int[]`) — for each subcell, which checkpoint is next after passing it.
@@ -29,7 +29,7 @@ A solved route is represented as `EnemyRoutePlan`, an immutable data object with
 ### Dynamic Route Cache
 Each resolved plan is stored as a `DynamicRoutePlanTemplate` in `dynamicRouteCache` keyed by `DynamicRouteCacheKey(topologyVersion, startSubcell, nextCheckpointIndex)`. `DynamicRoutePlanTemplate.CreateRoutePlan(routeStartWorldPosition)` stamps the enemy's actual starting world position onto `worldPoints[0]` without re-solving the BFS.
 
-`SeedDynamicRouteSuffixTemplates` pre-seeds up to `MaxSeededDynamicRouteSuffixTemplatesPerSolvedRoute` (8) suffix entries per newly solved route by trimming the solved path from each of its first 8 subcells forward. This means any enemy at any of those subcells (same topology version) gets a free cache hit.
+`SeedDynamicRouteSuffixTemplates` pre-seeds up to `MaxSeededDynamicRouteSuffixTemplatesPerSolvedRoute` (8) suffix entries per newly solved route by trimming the solved path from each of its first 8 subcells forward.
 
 For builds with an overlay (the tower footprint being validated), a separate `overlayDynamicRouteCache` keyed by `(cacheKey, overlaySubcells)` stores overlay-specific plans.
 
@@ -65,7 +65,7 @@ When an enemy needs a new route (after a stall, after a topology change, or on s
 | `EnemyPathIndicatorController` | `_Project/Scripts/GridSystem/EnemyPathIndicatorController.cs` | Visual arrow/line showing current path in the scene |
 
 ## Integration Points
-- **Called by:** `GameplayMapInstaller` calls `Configure`. `EnemyUnit` (rerouting) calls `BuildRoutePlanFromWorldPositionAtLevel`, `TryResolveCurrentRouteableStartSubcellAtLevel`, `TryResolveNearestRouteableWorldPositionAtLevel`, and `CanResolveRouteFromWorldPositionAtLevel`. Tower placement controller calls `CanBuildWithoutBlockingPaths` and `IsOverlayPotentiallyBlockingCurrentSpawnRoutes`.
+- **Called by:** `GameplayMapInstaller` calls `Configure`. `EnemyUnit` (rerouting) calls `BuildRoutePlanFromWorldPositionAtLevel`, `TryResolveCurrentRouteableStartSubcellAtLevel`, `TryResolveNearestRouteableWorldPositionAtLevel`, and `CanResolveRouteFromWorldPositionAtLevel`. Tower placement controller calls `CanBuildWithoutBlockingPaths` and `IsOverlayPotentiallyBlockingCurrentSpawnRoutes`. `EnemyPathIndicatorController` consumes `EnemyPathService.GetWorldPathPoints`, so the red route line reflects the same grid-shaped route data used by movement.
 - **Calls into:** `ElevationMapService` (walkability, connector graph, world-point resolution); `ElevationShortestPathSolver` (BFS); `EnemyRoutePlanReuseUtility` (path trimming).
 - **Shared state / data contracts:** `EnemyRoutePlan` is the primary data contract between `EnemyPathService` and each `EnemyUnit`. `TopologyVersion` is a monotonically increasing integer; any `DynamicRouteCacheKey` with a stale version is considered invalid. `ElevationWalkTopologyChange` carries the dirty region from `ElevationMapService` to `EnemyPathService`.
 

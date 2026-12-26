@@ -1,7 +1,7 @@
 # Enemy Movement
 
 ## Overview
-Drives per-enemy movement simulation each combat tick. Every live `EnemyUnit` follows a precomputed route made of world-space waypoints, applies velocity with crowd-steering and obstacle-repulsion influences, enforces body-clearance constraints on ramp traversal, and recovers autonomously from stall conditions. The system is the main per-frame cost center for enemy gameplay.
+Drives per-enemy movement simulation each combat tick. Every live `EnemyUnit` follows a precomputed grid-shaped route made of world-space waypoints, applies velocity with crowd-steering influences, enforces body-clearance constraints, and recovers autonomously from stall conditions. The system is the main per-frame cost center for enemy gameplay.
 
 ## How It Works
 
@@ -17,9 +17,9 @@ Drives per-enemy movement simulation each combat tick. Every live `EnemyUnit` fo
 
 4. **Path progress advance.** `AdvancePathProgress` iterates `nextPathPointIndex` forward for any waypoints already reached. `HasReachedRoutePathPoint` is the reach test; for ramp (connector) segments it uses subcell membership and corridor checks rather than simple Euclidean distance. On reaching the last waypoint, `GameManager.HandleEnemyReachedGoal` fires and the object is destroyed.
 
-5. **Displacement construction.** `GetSegmentForwardDirection` gives the heading toward the next waypoint. `CollectNeighborsForTick` queries `EnemyCrowdService` for nearby enemies. `FilterRelevantNeighborsForTick` trims the list to actually relevant candidates. `CacheNeighborPairPriorities` calls `EnemyCrowdPriorityService.FillPairPriorityAdvantagesForRegisteredNeighbors` to stamp a priority float on each neighbor pair. `BuildRequestedDisplacement` blends forward direction, crowd-steering (`CalculateCrowdSteering`), and obstacle-repulsion into a single vector.
+5. **Displacement construction.** `GetSegmentForwardDirection` gives the heading toward the next waypoint. `CollectNeighborsForTick` queries `EnemyCrowdService` for nearby enemies. `FilterRelevantNeighborsForTick` trims the list to actually relevant candidates. `CacheNeighborPairPriorities` calls `EnemyCrowdPriorityService.FillPairPriorityAdvantagesForRegisteredNeighbors` to stamp a priority float on each neighbor pair. `BuildRequestedDisplacement` uses the route heading directly for a solo enemy and blends route heading with `CalculateCrowdSteering` only when nearby enemies are relevant.
 
-6. **Displacement constraint.** `ResolveBestDisplacement` binary-searches the largest fraction of the requested displacement that passes body-clearance checks. It tries the primary direction, then a preferred-slip direction, then an alternate-slip direction, finally a binary-search fallback. For ramp segments, `FindLargestConnectorRouteableBodyClearDisplacement` runs interpolated subcell checks along the path. For flat terrain, `FindLargestTraversableDisplacementOnCurrentLevel` uses a cached blocked-subcell sample.
+6. **Displacement constraint.** `ResolveBestDisplacement` applies the primary requested displacement through crowd and blocked-subcell constraints. It does not synthesize alternate left/right slip candidates. For ramp segments, `FindLargestConnectorRouteableBodyClearDisplacement` runs interpolated subcell checks along the path. For flat terrain, `FindLargestTraversableDisplacementOnCurrentLevel` uses a cached blocked-subcell sample and binary-searches the largest body-clear fraction when the open-area fast path cannot be used.
 
 7. **Position application.** `TranslateWorldPosition` applies the final displacement. After moving, `EnemyCrowdService.UpdateRegistration` repositions the enemy in the spatial bucket grid. `CanSkipPostMoveBlockedOverlapResolution` decides whether to re-check overlap after the move.
 
@@ -65,6 +65,10 @@ Drives per-enemy movement simulation each combat tick. Every live `EnemyUnit` fo
 **Enemy ignoring obstacles after topology change.**
 - Look for `RecordTopologyRefresh` and `RecordPathRefresh` in `GameplayMetricsTrace`. If topology changes are not triggering a refresh, verify `ShouldRefreshPathForTopologyChange` is returning true — it gates on `DoesLatestTopologyChangeAffectSubcellNeighborhood` and `IsLatestTopologyChangeRelevantToRoute`.
 
+**Enemy zigzags around a static obstacle.**
+- Static obstacles should affect movement by contributing collider-derived navigation-blocked subcells to the solver route. Solo movement should not add proactive lateral obstacle steering or synthetic left/right slip candidates on top of that route.
+- Confirm the red path indicator and enemy both follow the same grid-shaped `WorldPoints` chain. If the route footprint is wrong, inspect `GameplayStaticObstacleBlockSource` and the authored collider rather than adding movement recovery.
+
 **Performance — too many repath calls.**
 - `GameplayMetricsTrace.RecordRepathAttempt` and `RecordSuppressedStallRecoveryRefresh` track repath volume. High `RecordRepathAttempt` with low displacement usually means enemies are crowded on a connector and cycling through stall recovery. Tuning `HardTrapNeighborThreshold` and `StallRepathDelaySeconds` in `EnemyNavigationSettings` is the first lever.
 
@@ -74,3 +78,4 @@ Drives per-enemy movement simulation each combat tick. Every live `EnemyUnit` fo
 - The stall-refresh dedup system (`TrySuppressRedundantStallRecoveryPathRefresh`) can suppress legitimate repaths if `StallRefreshSuppressionEscalationThreshold` (3) consecutive suppressions have not yet been hit. If an enemy appears permanently stuck without any repath being issued, check `repeatedStallRecoveryRefreshSuppressionCount` and look for `stall_refresh_suppression_escalation` events in `RampTraversalTrace`.
 - Body compression (shrinking `bodyRadius` toward `MinimumBodyHalfExtentFraction` during stalls) is intentional and expected when enemies are tightly packed on a ramp. It is not a bug; the radius expands back when stall clears.
 - `TryResolveObstacleEdgeStall` is currently a no-op stub (returns `false`). Obstacle-edge stall handling is unimplemented.
+- Static obstacle routing is solver-owned. Reactive blocked-subcell repulsion and rejected-move left/right slip selection were removed because they could bend solo movement away from the legal route and rapidly flip sides around obstacles.

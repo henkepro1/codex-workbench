@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-05-25T10:00:00+02:00",
+  "last_updated": "2026-05-31T00:52:58+02:00",
   "purpose": "System knowledge base. One .md doc per major gameplay system. Read index first (cheap), then the relevant .md. Use tag_index to find which system covers a given symptom or topic.",
   "doc_path_pattern": "projects/tower-heroes/.ai/systems/{slug}.md",
   "rebuild_macro": "@wb:map-systems",
@@ -36,7 +36,7 @@
       "source_dir": "Assets/_Project/Scripts/Waves",
       "related_systems": ["elevation-ramp", "pathfinding", "crowd-simulation"],
       "doc": "projects/tower-heroes/.ai/systems/enemy-movement.md",
-      "last_updated": "2026-05-25T10:00:00+02:00"
+      "last_updated": "2026-05-31T00:52:58+02:00"
     },
     {
       "id": "pathfinding",
@@ -53,7 +53,7 @@
       "source_dir": "Assets/_Project/Scripts/GridSystem",
       "related_systems": ["elevation-ramp", "grid-system", "elevation-system"],
       "doc": "projects/tower-heroes/.ai/systems/pathfinding.md",
-      "last_updated": "2026-05-25T10:00:00+02:00"
+      "last_updated": "2026-05-31T00:52:58+02:00"
     },
     {
       "id": "grid-system",
@@ -71,7 +71,7 @@
       "source_dir": "Assets/_Project/Scripts/GridSystem",
       "related_systems": ["tower-placement", "pathfinding", "elevation-system"],
       "doc": "projects/tower-heroes/.ai/systems/grid-system.md",
-      "last_updated": "2026-05-25T10:00:00+02:00"
+      "last_updated": "2026-05-31T00:52:58+02:00"
     },
     {
       "id": "elevation-system",

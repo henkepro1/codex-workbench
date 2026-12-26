@@ -1,6 +1,6 @@
 {
     "schema_version":  1,
-    "generated_at":  "2026-05-25T20:36:08+02:00",
+    "generated_at":  "2026-05-31T00:54:01+02:00",
     "unity_version":  {
                           "version":  "6000.4.8f1",
                           "revision":  "6000.4.8f1 (f8b72d3d7343)",
@@ -640,8 +640,8 @@
                                      },
                                      {
                                          "path":  "ProjectSettings/GraphicsSettings.asset",
-                                         "bytes":  2615,
-                                         "modified":  "2026-05-25T17:55:59+02:00"
+                                         "bytes":  2684,
+                                         "modified":  "2026-05-30T11:00:59+02:00"
                                      },
                                      {
                                          "path":  "ProjectSettings/InputManager.asset",
@@ -655,8 +655,8 @@
                                      },
                                      {
                                          "path":  "ProjectSettings/ProjectSettings.asset",
-                                         "bytes":  20046,
-                                         "modified":  "2026-05-25T19:37:58+02:00"
+                                         "bytes":  20736,
+                                         "modified":  "2026-05-30T11:00:59+02:00"
                                      },
                                      {
                                          "path":  "ProjectSettings/QualitySettings.asset",
@@ -670,8 +670,8 @@
                                      },
                                      {
                                          "path":  "ProjectSettings/URPProjectSettings.asset",
-                                         "bytes":  461,
-                                         "modified":  "2026-05-25T17:55:59+02:00"
+                                         "bytes":  477,
+                                         "modified":  "2026-05-30T11:00:59+02:00"
                                      }
                                  ]
 }

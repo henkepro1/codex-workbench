@@ -14,6 +14,7 @@ While an enemy is on a connector routeable or connector cross-level segment:
 
 - Connector lane progress and body-clear checks own movement.
 - Generic static obstacle repulsion must not steer the enemy laterally off the authored connector lane.
+- Hard body-clear clamping and binary-search displacement remain legality constraints, not lateral recovery paths.
 - Enemy-enemy collision and pushing may affect movement, but only inside the legal connector/body-clear constraints.
 - Current surface level must be chosen from explicit route/connector levels and must be body-clear for the enemy body.
 - Route rebuild origins must be body-clear on the selected level.

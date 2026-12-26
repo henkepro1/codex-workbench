@@ -1,0 +1,37 @@
+{
+    "schema_version":  1,
+    "id":  "2026-05-28-221245-simplify-enemy-route-world-points-to-remove-route-zigzags",
+    "project":  "tower-heroes",
+    "category":  "code",
+    "summary":  "Simplify enemy route world points to remove route zigzags",
+    "source_path":  "D:\\GameProjects\\TowerHeroes(x)\\TowerHeroes",
+    "changed_paths":  [
+                          "Assets/_Project/Scripts/GridSystem/EnemyRoutePlan.cs",
+                          "Assets/_Project/Scripts/GridSystem/EnemyPathService.cs",
+                          "Assets/_Project/Scripts/GridSystem/DynamicRoutePlanTemplate.cs",
+                          "Assets/_Project/Scripts/GridSystem/EnemyRoutePlanReuseUtility.cs",
+                          "Assets/_Project/Scripts/GridSystem/GameplayMapInstaller.cs",
+                          "Assets/_Project/Scripts/GridSystem/Elevation/ElevationWalkTopologyChange.cs",
+                          "Assets/_Project/Scripts/Waves/EnemyUnit.cs",
+                          "Assets/_Project/Scripts/Waves/EnemyUnitMovement.cs",
+                          "Assets/_Project/Scripts/Waves/EnemyUnitStallRecovery.cs",
+                          "Assets/_Project/Scripts/Waves/RampTraversalTrace.cs"
+                      ],
+    "verification":  "dotnet build D:\\GameProjects\\TowerHeroes(x)\\TowerHeroes\\Assembly-CSharp.csproj --no-restore succeeded; git diff --check reported no whitespace errors, only line-ending warnings.",
+    "audit":  {
+                  "rules_checked":  [
+                                        "AGENTS.md",
+                                        "rules/live-project-code-rules.md",
+                                        "projects/tower-heroes/rules/project-rules.md",
+                                        "D:\\GameProjects\\TowerHeroes(x)\\CodeRules.txt",
+                                        "projects/tower-heroes/rules/ramp-traversal-root-fix-protocol.md"
+                                    ],
+                  "mechanics_preserved":  "BFS solver, walkability rules, connector traversal authority, body clearance, crowd pushing, stall recovery, and obstacle blockers unchanged.",
+                  "editor_changes_required":  "None. No MCP/editor actions used for this pass.",
+                  "follow_up_fixes":  [
+                                          "Manual Play verify plane 0 to plane 1 and plane 1 to plane 0; verify narrow tower passage and enemy pushing."
+                                      ]
+              },
+    "created_at":  "2026-05-28T22:12:45+02:00",
+    "notes":  "External project changes should be paired with refreshed project and engine context when relevant."
+}

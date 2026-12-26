@@ -1,0 +1,37 @@
+{
+    "schema_version":  1,
+    "id":  "2026-05-31-005431-remove-reactive-enemy-obstacle-zigzag-steering",
+    "project":  "tower-heroes",
+    "category":  "code",
+    "summary":  "Remove reactive enemy obstacle zigzag steering",
+    "source_path":  "D:\\GameProjects\\TowerHeroes(x)\\TowerHeroes",
+    "changed_paths":  [
+                          "Assets/_Project/Scripts/Waves/EnemyUnitMovement.cs",
+                          "Assets/_Project/Scripts/Waves/EnemyUnit.cs",
+                          "Assets/_Project/Scripts/Waves/EnemyNavigationSettings.cs",
+                          "Assets/_Project/Scripts/Waves/GameplayMetricsTrace.cs",
+                          "Assets/_Project/Scripts/Waves/RampTraversalTrace.cs",
+                          "Assets/_Project/ScriptableObjects/Enemies/SO_EnemyNavigationSettings.asset",
+                          "Assets/_Project/ScriptableObjects/Enemies/SO_EnemyNavigationSettings_2.asset"
+                      ],
+    "verification":  "dotnet build D:\\GameProjects\\TowerHeroes(x)\\TowerHeroes\\Assembly-CSharp.csproj --no-restore succeeded with 0 errors; git diff --check succeeded.",
+    "audit":  {
+                  "rules_checked":  [
+                                        "rules/live-project-code-rules.md",
+                                        "D:/GameProjects/TowerHeroes(x)/CodeRules.txt",
+                                        "projects/tower-heroes/rules/project-rules.md",
+                                        "projects/tower-heroes/rules/ramp-traversal-root-fix-protocol.md",
+                                        "projects/tower-heroes/rules/enemy-movement-preservation-protocol.md"
+                                    ],
+                  "mechanics_preserved":  "Preserved BFS grid-shaped regular-terrain routes, collider-derived static-obstacle navigation blocking, hard body-clear constraints, connector authority, crowd steering, crowd constraints, body compression, stall repathing, and the red route indicator shared route source. Removed only proactive blocked-subcell repulsion and rejected-move synthetic left/right slip selection.",
+                  "editor_changes_required":  "None. No scene, prefab, collider, or ProjectSettings edits.",
+                  "follow_up_fixes":  [
+                                          "Manual Play verification: solo enemy around authored small-collider static obstacles and compare red line to movement.",
+                                          "Manual Play verification: narrow tower passage",
+                                          "both ramp directions",
+                                          "and enemy-enemy pushing."
+                                      ]
+              },
+    "created_at":  "2026-05-31T00:54:31+02:00",
+    "notes":  "External project changes should be paired with refreshed project and engine context when relevant."
+}

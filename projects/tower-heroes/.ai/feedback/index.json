@@ -1,9 +1,27 @@
-﻿{
+{
     "schema_version":  1,
-    "last_updated":  "2026-05-24T09:24:27+02:00",
+    "last_updated":  "2026-05-31T00:40:09+02:00",
     "project":  "tower-heroes",
     "purpose":  "Project-specific feedback memory for Tower Heroes corrections and preferences.",
     "entries":  [
+                    {
+                        "id":  "2026-05-31-004009-keep-enemy-routes-grid-driven",
+                        "title":  "Keep enemy routes grid driven",
+                        "scope":  "project",
+                        "applies_to":  "tower-heroes",
+                        "path":  "projects/tower-heroes/.ai/feedback/2026-05-31-004009-keep-enemy-routes-grid-driven.md",
+                        "created_at":  "2026-05-31T00:40:09+02:00",
+                        "rule":  "Tower Heroes enemy movement must retain the solver\u0027s grid-shaped regular-terrain waypoint chain, including canonical 90-degree turns. Do not smooth, simplify, collapse, B-line, line-of-sight shortcut, or diagonally cut regular-terrain route waypoints. Remove zigzag-producing fallback steering without changing the legal route shape. Static obstacles must restructure the route using their collider-derived navigation footprint only, with the red line showing that same route."
+                    },
+                    {
+                        "id":  "2026-05-30-105450-preserve-enemy-movement-laws-and-core-loop",
+                        "title":  "Preserve enemy movement laws and core loop",
+                        "scope":  "project",
+                        "applies_to":  "tower-heroes",
+                        "path":  "projects/tower-heroes/.ai/feedback/2026-05-30-105450-preserve-enemy-movement-laws-and-core-loop.md",
+                        "created_at":  "2026-05-30T10:54:50+02:00",
+                        "rule":  "Before any Tower Heroes enemy movement, pathfinding, waypoint, route-smoothing, collision, static-obstacle, crowd, or path-indicator edit, follow projects/tower-heroes/rules/enemy-movement-preservation-protocol.md. Preserve solver topology, canonical body-clear and blocker authority, static-obstacle footprint semantics, connector authority, crowd pushing, and the core gameplay loop. Do not infer blocking from visual pixels or render bounds. Do not change route legality, body radius, walkability, obstacle inflation, blocker footprint, or collider semantics unless the user explicitly approves that mechanic change."
+                    },
                     {
                         "id":  "2026-05-24-092427-no-teleport-fixes-for-enemy-movement",
                         "title":  "No teleport fixes for enemy movement",

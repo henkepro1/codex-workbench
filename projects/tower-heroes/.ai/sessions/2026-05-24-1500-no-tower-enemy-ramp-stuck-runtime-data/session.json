@@ -3,10 +3,10 @@
     "id":  "2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data",
     "project":  "tower-heroes",
     "topic":  "No-tower enemy ramp stuck runtime data",
-    "status":  "active",
+    "status":  "done",
     "started_at":  "2026-05-24T15:00:33+02:00",
-    "last_updated":  "2026-05-25T09:00:31+02:00",
-    "ended_at":  null,
+    "last_updated":  "2026-06-01T00:52:32+02:00",
+    "ended_at":  "2026-06-01T00:52:32+02:00",
     "paths":  {
                   "root":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data",
                   "inputs":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/inputs",
@@ -14,47 +14,30 @@
                   "results":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/results",
                   "artifacts":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/artifacts"
               },
-    "tags":  ["ramp", "connector", "elevation", "movement", "pathfinding", "stuck", "body-clearance", "cross-level", "spawn"],
+    "tags":  [
+                 "ramp",
+                 "connector",
+                 "elevation",
+                 "movement",
+                 "pathfinding",
+                 "stuck",
+                 "body-clearance",
+                 "cross-level",
+                 "spawn",
+                 "zigzag",
+                 "static-obstacle",
+                 "fallback-steering"
+             ],
     "note_counts":  {
                         "inputs":  8,
-                        "progress":  22,
-                        "results":  0
+                        "progress":  26,
+                        "results":  1
                     },
     "recent_notes":  [
                          {
                              "kind":  "input",
-                             "title":  "Runtime repro stuck after connector-authority surface reconciliation",
-                             "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/inputs/2026-05-25-003451-input-runtime-repro-stuck-after-connector-authority-surface-reconciliation.md",
-                             "created_at":  "2026-05-25T00:34:51+02:00"
-                         },
-                         {
-                             "kind":  "progress",
-                             "title":  "Removed premature pre-progress ramp surface fail-fast",
-                             "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/progress/2026-05-25-003841-progress-removed-premature-pre-progress-ramp-surface-fail-fast.md",
-                             "created_at":  "2026-05-25T00:38:41+02:00"
-                         },
-                         {
-                             "kind":  "progress",
-                             "title":  "Initial spawn route starts must be body-clear",
-                             "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/progress/2026-05-25-004949-progress-initial-spawn-route-starts-must-be-body-clear.md",
-                             "created_at":  "2026-05-25T00:49:49+02:00"
-                         },
-                         {
-                             "kind":  "progress",
-                             "title":  "Spawn cache uses connector-aware route origin",
-                             "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/progress/2026-05-25-005205-progress-spawn-cache-uses-connector-aware-route-origin.md",
-                             "created_at":  "2026-05-25T00:52:05+02:00"
-                         },
-                         {
-                             "kind":  "input",
                              "title":  "Runtime repro connector-owned spawn start invalid",
                              "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/inputs/2026-05-25-010421-input-runtime-repro-connector-owned-spawn-start-invalid.md",
-                             "created_at":  "2026-05-25T01:04:21+02:00"
-                         },
-                         {
-                             "kind":  "progress",
-                             "title":  "Connector-owned spawn start clearance root fix",
-                             "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/progress/2026-05-25-010421-progress-connector-owned-spawn-start-clearance-root-fix.md",
                              "created_at":  "2026-05-25T01:04:21+02:00"
                          },
                          {
@@ -80,6 +63,36 @@
                              "title":  "Connector route progress consumes clear degenerate path point",
                              "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/progress/2026-05-25-090031-progress-connector-route-progress-consumes-clear-degenerate-path-point.md",
                              "created_at":  "2026-05-25T09:00:31+02:00"
+                         },
+                         {
+                             "kind":  "progress",
+                             "title":  "Connector Surface Body-Radius Ownership",
+                             "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/progress/2026-05-25-092550-progress-connector-surface-body-radius-ownership.md",
+                             "created_at":  "2026-05-25T09:26:02+02:00"
+                         },
+                         {
+                             "kind":  "progress",
+                             "title":  "Progress: Connector Start Guide Collapse",
+                             "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/progress/2026-05-25-094450-progress-connector-start-guide-collapse.md",
+                             "created_at":  "2026-05-25T09:45:37+02:00"
+                         },
+                         {
+                             "kind":  "progress",
+                             "title":  "Progress: Connector Exit Hard Clearance",
+                             "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/progress/2026-05-25-142545-progress-connector-exit-hard-clearance.md",
+                             "created_at":  "2026-05-25T14:26:22+02:00"
+                         },
+                         {
+                             "kind":  "progress",
+                             "title":  "Verified obstacle zigzag root fix in Play mode",
+                             "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/progress/2026-06-01-005203-progress-verified-obstacle-zigzag-root-fix-in-play-mode.md",
+                             "created_at":  "2026-06-01T00:52:03+02:00"
+                         },
+                         {
+                             "kind":  "result",
+                             "title":  "Session conclusion",
+                             "path":  "projects/tower-heroes/.ai/sessions/2026-05-24-1500-no-tower-enemy-ramp-stuck-runtime-data/results/2026-06-01-005219-result-session-conclusion.md",
+                             "created_at":  "2026-06-01T00:52:19+02:00"
                          }
                      ]
 }

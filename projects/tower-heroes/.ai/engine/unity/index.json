@@ -1,6 +1,6 @@
 {
     "schema_version":  1,
-    "generated_at":  "2026-05-25T20:36:08+02:00",
+    "generated_at":  "2026-05-31T00:54:01+02:00",
     "engine":  "unity",
     "source_path":  "D:\\GameProjects\\TowerHeroes(x)\\TowerHeroes",
     "unity_version":  "6000.4.8f1",
@@ -62,7 +62,7 @@
                                    },
                                    {
                                        "extension":  ".meta",
-                                       "count":  4649
+                                       "count":  4661
                                    },
                                    {
                                        "extension":  ".mixer",
